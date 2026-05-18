@@ -4,7 +4,7 @@ Netball Flow is a backend REST API built using Flask and MySQL to manage players
 
 ---
 
-## 🚀 Features
+## Features
 
 - Manage players (create, view)
 - Manage fixtures (create, view)
@@ -16,7 +16,7 @@ Netball Flow is a backend REST API built using Flask and MySQL to manage players
 
 ---
 
-## 🧠 Tech Stack
+## Technology Stack
 
 - Python
 - Flask
@@ -27,19 +27,16 @@ Netball Flow is a backend REST API built using Flask and MySQL to manage players
 
 ---
 
-## 🏗️ Project Structure
+## Project Structure
 
-app.py              # Flask API routes
-db_utils.py         # Database logic (queries & operations)
-config.py           # Database configuration
-requirements.txt    # Dependencies
-.gitignore
-main.py         # Interactive API client
-│
-├── sql/
-│   └── schema.sql      # Database structure
-│
-└── README.md
+app.py - Flask API routes \
+db_utils.py - Database logic (queries & operations) \
+config.py - Database configuration \
+requirements.txt - Dependencies \
+.gitignore \
+main.py - interactive API client \
+netball_systme_db - Database \
+README.md
 
 ---
 
@@ -55,7 +52,7 @@ Relationships are enforced using foreign keys with cascading deletes to maintain
 
 ---
 
-## 🔌 API Endpoints
+## API Endpoints
 
 ### Players
 - GET /players → Retrieve all players
@@ -70,9 +67,11 @@ Relationships are enforced using foreign keys with cascading deletes to maintain
 - POST /register → Register a player for a fixture
 - DELETE /registration/<id> → Delete a registration
 
+API endpoints were tested using Postman to validate GET, POST, and DELETE requests, ensuring correct request handling, response structure, and error handling across all routes. Curl may also be used.
+
 ---
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
 ### 1. Clone the repository
 git clone https://github.com/yourusername/netball-flow.git
@@ -84,23 +83,28 @@ pip install -r requirements.txt
 ### 3. Set up environment variables
 Create a .env file:
 
-DB_HOST=localhost
-DB_USER=your_username
-DB_PASSWORD=your_password
+DB_HOST=localhost \
+DB_USER=your_username \
+DB_PASSWORD=your_password \
 DB_NAME=netball_system_db
 
 ### 4. Run the Flask server
 python app.py
 
 ### 5. Run the client
-python client/main.py
+python main.py
 
 ---
 
-## 🧪 Example Usage
+## Example Usage
+All endpoints are accessed via:
+http://127.0.0.1:5000
 
-### Add Player
+### Retrieve and Add Player using postman 
+GET /players
 POST /players
+
+json
 {
   "full_name": "Aisha Khan",
   "position": "Goal Shooter",
@@ -109,17 +113,23 @@ POST /players
 
 ---
 
-### Register Player
+### Retrieve registrations and Register Player using postman
+GET /registrations
 POST /register
+
+json
 {
   "player_id": 1,
   "fixture_id": 2,
   "availability_status": "Available"
 }
 
+### Delete registrations using postman
+DELETE /registration/1
+
 ---
 
-## 🧩 Key Learning Outcomes
+## Key Learning Outcomes
 
 - REST API development with Flask
 - MySQL database design and relationships
@@ -130,7 +140,7 @@ POST /register
 
 ---
 
-## 📌 Future Improvements
+## Future Improvements
 
 - Input validation improvements
 - Authentication system (JWT)
@@ -139,7 +149,3 @@ POST /register
 - Docker containerisation
 
 ---
-
-## 👨‍💻 Author
-
-Built as a backend portfolio project demonstrating Python, Flask, and MySQL development skills.

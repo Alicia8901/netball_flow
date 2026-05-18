@@ -2,17 +2,17 @@ import mysql.connector
 from config import db_config
 
 
-# -------------------------
+
 # CONNECTION HELPER
-# -------------------------
+
 
 def get_connection():
     return mysql.connector.connect(**db_config)
 
 
-# -------------------------
+
 # PLAYERS
-# -------------------------
+
 
 def get_all_players():
     db = get_connection()
@@ -48,9 +48,9 @@ def add_player(full_name, position, email):
         db.close()
 
 
-# -------------------------
+
 # FIXTURES
-# -------------------------
+
 
 def get_all_fixtures():
     db = get_connection()
@@ -86,9 +86,9 @@ def add_fixture(opponent, fixture_date, location):
         db.close()
 
 
-# -------------------------
+
 # REGISTRATIONS
-# -------------------------
+
 
 def get_all_registrations():
     db = get_connection()

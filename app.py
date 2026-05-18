@@ -4,9 +4,7 @@ import db_utils
 app = Flask(__name__)
 
 
-# -------------------------
 # PLAYERS
-# -------------------------
 
 @app.route("/players", methods=["GET"])
 def get_players():
@@ -37,9 +35,9 @@ def create_player():
         return jsonify({"error": "Invalid request"}), 400
 
 
-# -------------------------
+
 # FIXTURES
-# -------------------------
+
 
 @app.route("/fixtures", methods=["GET"])
 def get_fixtures():
@@ -70,9 +68,9 @@ def create_fixture():
         return jsonify({"error": "Invalid request"}), 400
 
 
-# -------------------------
+
 # REGISTRATIONS
-# -------------------------
+
 
 @app.route("/registrations", methods=["GET"])
 def get_registrations():
@@ -117,9 +115,9 @@ def delete_registration(registration_id):
         return jsonify({"error": "Registration not found"}), 404
 
 
-# -------------------------
+
 # RUN APP
-# -------------------------
+
 
 if __name__ == "__main__":
     app.run(debug=True)
