@@ -40,7 +40,7 @@ README.md
 
 ---
 
-## 🗄️ Database Overview
+## Database Overview
 
 The system uses a relational database with three main tables:
 
